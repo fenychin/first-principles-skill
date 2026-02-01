@@ -1,0 +1,7 @@
+name: first_principles_analysis
+description: A system for analyzing industry opportunities using first-principles thinking, separating facts from assumptions.
+version: 1.0.0
+authors:
+  - Antigravity
+language: zh-CN
+entry_point: workflows/opportunity_analysis.flow.md

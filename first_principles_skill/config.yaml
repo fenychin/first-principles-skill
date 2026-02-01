@@ -1,0 +1,104 @@
+# 第一性原理分析配置
+# First-Principles Analysis Configuration
+
+# 分析参数配置
+analysis:
+  # 逻辑链最大步数 (Hypothesis Officer)
+  # 防止蝴蝶效应，限制推导步骤
+  max_hypothesis_steps: 3
+  
+  # 每个阶段的最小输出数量
+  min_facts: 5
+  min_hypotheses: 3
+  min_opportunities: 2
+  
+  # 审查严格程度
+  # strict: 零容忍违规
+  # normal: 允许轻微偏离
+  # relaxed: 仅检查重大错误
+  integrity_level: strict
+
+# 输出配置
+output:
+  # 输出语言
+  language: zh-CN
+  
+  # 是否包含详细推理过程
+  include_reasoning: true
+  
+  # 是否生成可视化图表
+  generate_visualization: true
+  
+  # 输出格式
+  format: markdown
+
+# 行业模板
+# 预定义的行业配置，可用于快速启动分析
+templates:
+  online_counseling:
+    name: "在线心理咨询"
+    description: "基于文本/视频的远程心理健康服务"
+    key_facts:
+      - "人类共情有生物学上限（每天4-6小时）"
+      - "数字化匹配的边际成本趋近于零"
+      - "文字通信解耦了生产和消费时间"
+    
+  education:
+    name: "在线教育"
+    description: "数字化知识传递与技能培养"
+    key_facts:
+      - "知识复制边际成本为零"
+      - "人类注意力跨度有限（约20分钟）"
+      - "个性化学习需要实时反馈"
+    
+  logistics:
+    name: "物流配送"
+    description: "最后一公里与仓储配送服务"
+    key_facts:
+      - "物理距离无法压缩，但信息可以"
+      - "车辆载重有物理上限"
+      - "人类驾驶有生理疲劳极限"
+    
+  academic_assistant:
+    name: "论文导师助手"
+    description: "面向本科生、研究生及科研人员的智能学术辅助工具"
+    key_facts:
+      - "人类导师认知带宽有限（每天4-6小时深度指导）"
+      - "学术写作是复杂认知任务（信息整合、逻辑建构、表达）"
+      - "学生学习能力存在个体差异（正态分布）"
+      - "学术诚信有明确约束（查重率、原创性标准）"
+      - "大语言模型可处理结构化文本但不保证事实准确性"
+      - "数字服务边际成本随用户规模趋近于零"
+
+# 熔断机制配置
+locking:
+  # 遇到 [U] 时的行为
+  # stop: 立即停止该路径
+  # warn: 记录警告但继续分析
+  # ignore: 忽略 [U] 标签（不推荐）
+  behavior_on_unknown: stop
+  
+  # 是否自动记录缺口到 gaps.md
+  auto_record_gaps: true
+  
+  # 未知项分类
+  categories:
+    - 数据缺失
+    - 医学未验证
+    - 技术不确定
+    - 法律未明确
+    - 市场未验证
+
+# 审查配置
+integrity:
+  # 检查项开关
+  checks:
+    label_masquerading: true  # 标签伪装
+    unknown_pollution: true   # 未知污染
+    broken_lineage: true      # 证据链断裂
+    analogy_usage: true       # 类比使用
+    
+  # 自动修复选项
+  auto_fix:
+    format_issues: false      # 自动修复格式问题
+    label_consistency: false  # 自动统一标签使用
